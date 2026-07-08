@@ -1,0 +1,31 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/website1}
+    username: ${SPRING_DATASOURCE_USERNAME:website1}
+    password: ${SPRING_DATASOURCE_PASSWORD:website1}
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-change-me}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:rzp_test_key}
+  key-secret: ${RAZORPAY_KEY_SECRET:rzp_test_secret}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:rzp_webhook_secret}
+
+app:
+  cors-origin: ${APP_CORS_ORIGIN:http://localhost:5173}
